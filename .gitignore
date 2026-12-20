@@ -1,0 +1,59 @@
+# 타겟 원본 소스 (업스트림에서 받아 배치)
+target/
+**/target/
+
+# 빌드 산출물
+build/
+build_coverage/
+coverage_build/
+gcov_build/
+out/
+out_cov/
+bld/
+CMakeFiles/
+*.o
+*.a
+*.so
+
+# 퍼저 바이너리
+*_standalone
+*_ossfuzz
+*_coverage
+*_gcov
+*_fuzzer
+**/fuzzer/fuzzer
+
+# 코퍼스 및 퍼징 산출물
+corpus/
+corpus_*/
+artifacts/
+fuzzers/*/results/
+**/fuzzers/*/results/
+crash-*
+leak-*
+oom-*
+timeout-*
+slow-unit-*
+
+# 커버리지 데이터
+profiles/
+reports/
+*.profraw
+*.profdata
+*.gcda
+*.gcno
+*.gcov
+
+# 로그
+*.log
+fuzzing_log.txt
+
+# 에디터/OS
+.claude/
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*~
+*.bak
+*.tmp

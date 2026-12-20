@@ -1,0 +1,25 @@
+{
+  "function_name": "png_image_write_to_memory",
+  "file_location": "target/png.c",
+  "category": "simplified",
+  "FC": "PNG_108",
+  "input_structure": {
+    "image": "png_image*",
+    "memory": "void*",
+    "memory_bytes": "png_alloc_size_t*",
+    "convert_to_8bit": "int",
+    "buffer": "const void*",
+    "row_stride": "png_int_32",
+    "colormap": "const void*"
+  },
+  "validation_conditions": [
+    "image != NULL",
+    "memory_bytes != NULL",
+    "buffer != NULL",
+    "valid format specified",
+    "proper buffer size calculation"
+  ],
+  "error_codes": ["return 0"],
+  "side_effects": ["메모리 버퍼 쓰기", "크기 계산", "포맷 변환"],
+  "constraints": ["충분한 메모리 버퍼", "올바른 크기 계산", "포맷 호환성"]
+}

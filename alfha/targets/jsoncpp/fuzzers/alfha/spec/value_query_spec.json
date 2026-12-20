@@ -1,0 +1,93 @@
+{
+  "function_location": "json/value.h",
+  "category": "ValueQuery",
+  "target_functions": [
+    "Value::type",
+    "Value::isNull",
+    "Value::isBool", 
+    "Value::isInt",
+    "Value::isDouble",
+    "Value::isString",
+    "Value::isArray",
+    "Value::isObject",
+    "Value::size",
+    "Value::empty",
+    "Value::clear",
+    "Value::asBool"
+  ],
+  "input_structure": {
+    "config": "uint32_t - test configuration and value initialization",
+    "json_data": "remaining bytes for string content and JSON parsing"
+  },
+  "vulnerability_targets": [
+    "Type confusion vulnerabilities in query operations",
+    "Integer overflow in size() calculations",
+    "State corruption during clear() operations",
+    "Inconsistent type reporting after modifications",
+    "Boolean conversion edge cases with special values",
+    "Memory corruption during type transitions",
+    "Race conditions in type checking",
+    "Undefined behavior with uninitialized Values"
+  ],
+  "validation_conditions": [
+    "Type queries should be consistent with actual type",
+    "size() should never overflow for valid containers",
+    "empty() should be consistent with size() == 0",
+    "clear() should preserve type for containers",
+    "Boolean conversion should handle all edge cases safely"
+  ],
+  "test_scenarios": [
+    "All type query functions with different Value types",
+    "Size/empty operations with edge cases and large arrays",
+    "Clear operations on various Value types",
+    "Boolean conversion with extreme and special values",
+    "Type queries with modified objects and arrays",
+    "Edge cases with parsed JSON input",
+    "Size/empty with nested structures",
+    "Type consistency during modifications",
+    "Extreme numeric values testing",
+    "String edge cases and binary content",
+    "Clear behavior across all types",
+    "Complete operation sequences"
+  ],
+  "type_edge_cases": [
+    "Null vs uninitialized Values",
+    "Empty arrays vs empty objects",
+    "Zero vs false boolean conversion",
+    "NaN and infinity handling",
+    "Large integer boundary values",
+    "Empty vs whitespace strings"
+  ],
+  "size_overflow_tests": [
+    "Very large array creation",
+    "Nested container size calculations",
+    "Size operations on corrupted Values",
+    "Memory exhaustion through size operations"
+  ],
+  "boolean_conversion_tests": [
+    "Zero values (int, double, string)",
+    "NaN and infinity values",
+    "Empty containers vs null",
+    "Special numeric values",
+    "Unicode string content"
+  ],
+  "error_conditions": [
+    "Type mismatches during queries",
+    "Memory allocation failures",
+    "Integer overflow in size calculations", 
+    "State corruption during clear operations",
+    "Invalid Value object access"
+  ],
+  "side_effects": [
+    "clear() modifies Value content",
+    "Type queries may trigger internal state checks",
+    "size() may require container traversal",
+    "Boolean conversion may involve type coercion"
+  ],
+  "constraints": [
+    "Input size >= 4 bytes required",
+    "Large container sizes limited to prevent OOM",
+    "String lengths bounded by input size",
+    "Exception handling prevents crashes"
+  ]
+}

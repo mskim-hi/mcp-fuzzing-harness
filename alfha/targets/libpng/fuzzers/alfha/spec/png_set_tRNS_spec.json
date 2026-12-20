@@ -1,0 +1,24 @@
+{
+  "function_name": "png_set_tRNS",
+  "file_location": "target/png.c",
+  "category": "core",
+  "FC": "PNG_003",
+  "input_structure": {
+    "png_ptr": "png_struct*",
+    "info_ptr": "png_info*",
+    "trans_alpha": "png_const_bytep",
+    "num_trans": "int",
+    "trans_color": "png_const_color_16p"
+  },
+  "validation_conditions": [
+    "png_ptr != NULL",
+    "info_ptr != NULL",
+    "num_trans >= 0",
+    "num_trans <= 256 for palette images",
+    "trans_alpha != NULL if num_trans > 0",
+    "color_type compatibility check"
+  ],
+  "error_codes": ["PNG_LONGJMP"],
+  "side_effects": ["투명도 데이터 저장", "tRNS 청크 플래그 설정", "메모리 할당"],
+  "constraints": ["color_type별 투명도 처리 방식", "팔레트 인덱스 범위", "투명도 값 범위"]
+}

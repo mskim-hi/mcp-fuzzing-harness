@@ -1,0 +1,68 @@
+{
+  "function_location": "multiple Value methods",
+  "category": "ValueManipulation",
+  "target_functions": [
+    "Value::operator[]",
+    "Value::asInt", 
+    "Value::asString",
+    "Value::asDouble",
+    "Value::append",
+    "Value::insert",
+    "Value::resize",
+    "Value::removeMember"
+  ],
+  "input_structure": {
+    "data": "uint8_t* - fuzzer input data",
+    "size": "size_t - input data size",
+    "json_data": "first half used for JSON parsing",
+    "operation_data": "second half used for Value operations"
+  },
+  "vulnerability_targets": [
+    "Integer overflow in array index operations",
+    "Buffer overflow in string key handling", 
+    "Type conversion overflows (int64 to int32)",
+    "Double precision handling (NaN, Infinity)",
+    "Memory exhaustion via large array resize",
+    "Object member manipulation edge cases",
+    "String buffer handling with embedded nulls",
+    "Deep nesting stack overflow",
+    "Array insertion bounds checking"
+  ],
+  "validation_conditions": [
+    "Array indices should be validated for overflow",
+    "String keys should handle embedded nulls safely", 
+    "Type conversions should handle extreme values",
+    "Memory allocations should be bounded",
+    "Deep nesting should respect stack limits"
+  ],
+  "operation_types": [
+    "Array access with potential overflow indices",
+    "String key access with malicious keys",
+    "Type conversion stress tests",
+    "Double precision special values",
+    "Array resize operations",
+    "Object member manipulation",
+    "String handling with special chars",
+    "Deep nesting tests",
+    "Array insertion/removal"
+  ],
+  "error_conditions": [
+    "Index out of bounds",
+    "Memory allocation failure",
+    "Type conversion overflow",
+    "Stack overflow from nesting",
+    "Invalid UTF-8 sequences"
+  ],
+  "side_effects": [
+    "Modifies Value object internal state",
+    "May allocate/deallocate memory",
+    "May throw exceptions on errors",
+    "May trigger garbage collection"
+  ],
+  "constraints": [
+    "Input size >= 10 bytes required",
+    "Array operations limited to prevent OOM",
+    "String operations bounded by input size",
+    "Exception handling prevents crashes"
+  ]
+}

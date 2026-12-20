@@ -1,0 +1,20 @@
+{
+  "function_name": "png_image_begin_read_from_memory",
+  "file_location": "target/png.c",
+  "category": "simplified",
+  "FC": "PNG_102",
+  "input_structure": {
+    "image": "png_image*",
+    "memory": "png_const_voidp",
+    "size": "png_size_t"
+  },
+  "validation_conditions": [
+    "image != NULL",
+    "memory != NULL", 
+    "size > 0",
+    "image->version == PNG_IMAGE_VERSION"
+  ],
+  "error_codes": ["return 0"],
+  "side_effects": ["메모리 할당", "이미지 정보 구조체 초기화"],
+  "constraints": ["PNG_IMAGE_VERSION 버전 호환성", "메모리 버퍼 유효성", "PNG 시그니처 검증"]
+}

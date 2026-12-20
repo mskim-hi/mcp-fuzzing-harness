@@ -1,0 +1,71 @@
+function_name,source_file,vulnerability_category,risk_level,harness_status,priority,description
+cmsOpenProfileFromMem,cmsio1.c,memory_parsing,high,completed,1,Parses ICC profiles from memory buffers; vulnerable to malformed profile data and buffer overflows
+cmsOpenProfileFromFile,cmsio1.c,file_parsing,high,completed,2,Opens and parses ICC profile files; potential for file-based attacks and malformed data
+cmsOpenProfileFromStream,cmsio1.c,stream_parsing,high,completed,3,Parses ICC profiles from streams; similar vulnerabilities to memory parsing
+_cmsReadHeader,cmsio0.c,header_parsing,critical,completed,1,Reads and validates ICC profile headers; critical for header parsing vulnerabilities
+cmsReadTag,cmsio0.c,tag_parsing,critical,completed,1,Reads and parses individual ICC tags; major attack surface for tag-based exploits
+Type_LUT8_Read,cmstypes.c,array_parsing,high,completed,2,Parses 8-bit lookup tables; array bounds and size validation vulnerabilities
+Type_LUT16_Read,cmstypes.c,array_parsing,high,completed,2,Parses 16-bit lookup tables; large memory allocation vulnerabilities
+Type_LUTA2B_Read,cmstypes.c,complex_parsing,critical,completed,1,Parses advanced LUT structures; complex multi-stage parsing vulnerabilities
+Type_LUTB2A_Read,cmstypes.c,complex_parsing,critical,completed,1,Reverse LUT parsing; similar complexity-based vulnerabilities
+Type_Curve_Read,cmstypes.c,curve_parsing,high,completed,2,Parses tone curves; curve point validation and memory issues
+Type_ParametricCurve_Read,cmstypes.c,curve_parsing,high,completed,2,Parses parametric curves; mathematical parameter validation vulnerabilities
+Type_UInt8_Read,cmstypes.c,array_parsing,medium,completed,3,Parses byte arrays; size validation and buffer overflow risks
+Type_UInt32_Read,cmstypes.c,array_parsing,high,completed,2,Parses 32-bit integer arrays; large allocation vulnerabilities
+Type_S15Fixed16_Read,cmstypes.c,numeric_parsing,medium,completed,3,Parses fixed-point arrays; numerical overflow issues
+Type_ColorantTable_Read,cmstypes.c,table_parsing,high,completed,2,Parses colorant tables; string and structure parsing vulnerabilities
+ReadPositionTable,cmstypes.c,table_parsing,medium,completed,3,Generic position table parser; offset validation vulnerabilities
+Type_Text_Read,cmstypes.c,string_parsing,high,completed,2,Parses text tags; string handling vulnerabilities and buffer overflows
+Type_Signature_Read,cmstypes.c,validation,medium,completed,3,Parses signature tags; validation bypass potential
+Type_Chromaticity_Read,cmstypes.c,numeric_parsing,medium,completed,3,Parses chromaticity data; numerical validation issues
+cmsWriteTag,cmsio0.c,serialization,high,completed,3,Writes ICC tags; serialization vulnerabilities and data corruption
+_cmsNewTag,cmsio0.c,metadata,medium,completed,3,Creates new tags; metadata validation issues
+_cmsSearchTag,cmsio0.c,indexing,medium,completed,3,Searches for tags; index validation vulnerabilities
+cmsCreateExtendedTransform,cmsxform.c,parameter_validation,high,completed,2,Creates color transforms; parameter validation vulnerabilities
+cmsCreateMultiprofileTransform,cmsxform.c,chain_validation,high,completed,2,Multi-profile transforms; profile chain validation issues
+AllocEmptyTransform,cmsxform.c,memory_management,medium,completed,3,Allocates transform structures; memory management vulnerabilities
+_cmsLinkProfiles,cmsxform.c,profile_linking,high,completed,2,Links multiple profiles; profile chain validation vulnerabilities
+GetXFormColorSpaces,cmsxform.c,type_confusion,medium,completed,3,Validates colorspace compatibility; type confusion vulnerabilities
+MemoryRead,cmsio0.c,memory_io,high,completed,2,Reads from memory-based ICC profiles; boundary checking vulnerabilities
+MemorySeek,cmsio0.c,memory_io,medium,completed,3,Seeks within memory buffer; potential for out-of-bounds access
+FileRead,cmsio0.c,file_io,medium,completed,3,Reads data from file-based ICC profiles; file corruption vulnerabilities
+_cmsReadUInt32Number,cmsio0.c,integer_parsing,medium,completed,3,Reads 32-bit integers from ICC data; endianness and overflow issues
+_cmsReadUInt16Number,cmsio0.c,integer_parsing,medium,completed,3,Reads 16-bit integers; similar integer parsing vulnerabilities
+_cmsReadXYZNumber,cmsio0.c,float_parsing,medium,completed,3,Reads XYZ color data; floating-point parsing issues
+_cmsMalloc,cmserr.c,memory_allocation,high,completed,2,Core allocation function; integer overflow in size calculations
+_cmsMallocZero,cmserr.c,memory_allocation,high,completed,2,Zero-initialized allocation; potential integer overflow
+_cmsCalloc,cmserr.c,memory_allocation,critical,completed,1,Array allocation with potential integer overflow vulnerabilities
+_cmsRealloc,cmserr.c,memory_management,high,completed,2,Memory reallocation; size validation and use-after-free risks
+_cmsDupMem,cmserr.c,memory_duplication,medium,completed,3,Memory duplication with size validation issues
+cmsCreateProfilePlaceholder,cmsio1.c,profile_creation,medium,completed,3,Creates empty profiles; initialization vulnerabilities
+_cmsWriteHeader,cmsio0.c,header_serialization,medium,completed,3,Writes profile headers; serialization issues
+validDeviceClass,cmsio0.c,validation,low,completed,4,Validates device classes; enumeration bypass vulnerabilities
+cmsOpenProfileFromIOhandlerTHR,cmsio1.c,io_handling,high,completed,2,Opens profiles from I/O handlers; complex parsing path vulnerabilities
+cmsOpenProfileFromMemTHR,cmsio1.c,threaded_parsing,high,completed,2,Thread-safe memory profile parsing; race conditions and memory issues
+cmsSaveProfileToMem,cmsio1.c,serialization,medium,completed,3,Saves profiles to memory; buffer size calculation vulnerabilities
+Type_MLU_Read,cmstypes.c,unicode_parsing,high,completed,2,Parses multi-localized Unicode text; complex string handling vulnerabilities
+Type_NamedColor2_Read,cmstypes.c,named_color_parsing,high,completed,2,Parses named color structures; array bounds and string handling issues
+Type_ProfileSequenceDesc_Read,cmstypes.c,sequence_parsing,high,completed,2,Parses profile sequence descriptions; nested structure vulnerabilities
+Type_DeviceSettings_Read,cmstypes.c,device_settings,medium,completed,3,Parses device settings; parameter validation issues
+Type_VideoCardGamma_Read,cmstypes.c,gamma_parsing,medium,completed,3,Parses video card gamma tables; array processing vulnerabilities
+Type_Pipeline_Read,cmstypes.c,pipeline_parsing,critical,completed,1,Parses color processing pipelines; complex multi-element parsing
+Type_NamedColor_Read,cmstypes.c,legacy_parsing,high,completed,2,Legacy named color parsing; potential validation bypass
+_cmsReadAlignment,cmsio0.c,alignment_check,low,completed,4,Checks data alignment; potential for padding-based attacks
+_cmsIOPrintf,cmsio0.c,format_string,medium,completed,3,Formatted I/O output; potential format string vulnerabilities
+cmsIT8LoadFromMem,cmscgats.c,it8_parsing,critical,completed,1,Parses IT8 measurement data from memory; text parsing vulnerabilities
+cmsIT8LoadFromFile,cmscgats.c,it8_parsing,critical,completed,1,Parses IT8 files; file-based text parsing attacks
+CGATS_ParseFloat,cmscgats.c,float_parsing,medium,completed,3,Parses floating-point values from IT8 data; numeric conversion issues
+ReadSymbol,cmscgats.c,lexical_parsing,high,completed,2,Tokenizes IT8 input; potential buffer overflow in symbol parsing
+ReadReal,cmscgats.c,number_parsing,medium,completed,3,Reads real numbers from IT8; numeric validation vulnerabilities
+Type_XYZ_Read,cmstypes.c,xyz_parsing,critical,needed,1,Parses XYZ color data from ICC tags; potential numerical overflow and validation vulnerabilities
+Type_UInt64_Read,cmstypes.c,uint64_parsing,high,completed,2,Parses 64-bit integer arrays; integer overflow and large allocation vulnerabilities
+Type_Data_Read,cmstypes.c,binary_data_parsing,high,needed,2,Parses raw binary data tags; buffer overflow and size validation vulnerabilities
+Type_U16Fixed16_Read,cmstypes.c,fixed_point_parsing,medium,needed,3,Parses 16.16 fixed-point numbers; numerical precision and overflow issues
+Type_DateTime_Read,cmstypes.c,datetime_parsing,medium,needed,3,Parses ICC date/time structures; potential parsing and validation vulnerabilities
+Type_Measurement_Read,cmstypes.c,measurement_parsing,medium,needed,3,Parses measurement data structures; validation and bounds checking issues
+Type_ViewingConditions_Read,cmstypes.c,viewing_conditions_parsing,medium,needed,3,Parses viewing condition structures; parameter validation vulnerabilities
+Type_MPEcurve_Read,cmstypes.c,mpe_curve_parsing,high,completed,2,Parses multi-processing element curves; complex curve data parsing vulnerabilities
+Type_MPEmatrix_Read,cmstypes.c,mpe_matrix_parsing,high,completed,2,Parses multi-processing element matrices; matrix calculation overflow vulnerabilities
+Type_MPEclut_Read,cmstypes.c,mpe_clut_parsing,high,completed,2,Parses multi-processing element CLUTs; large table allocation vulnerabilities
+Type_Dictionary_Read,cmstypes.c,dictionary_parsing,high,needed,2,Parses dictionary structures; string handling and memory management vulnerabilities
+Type_VideoSignal_Read,cmstypes.c,video_signal_parsing,medium,needed,3,Parses video signal data; parameter validation and range checking issues

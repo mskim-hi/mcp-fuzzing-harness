@@ -1,0 +1,24 @@
+{
+  "function_name": "png_write_chunk",
+  "file_location": "target/pngwutil.c", 
+  "category": "chunk",
+  "FC": "PNG_201",
+  "input_structure": {
+    "png_ptr": "png_struct*",
+    "chunk_name": "png_const_bytep",
+    "data": "png_const_bytep",
+    "length": "png_size_t"
+  },
+  "validation_conditions": [
+    "png_ptr != NULL",
+    "chunk_name != NULL",
+    "chunk_name[0] != 0",
+    "chunk_name[1] != 0", 
+    "chunk_name[2] != 0",
+    "chunk_name[3] != 0",
+    "length == 0 || data != NULL"
+  ],
+  "error_codes": ["PNG_LONGJMP"],
+  "side_effects": ["파일/스트림 쓰기", "CRC 계산", "청크 헤더/푸터 생성"],
+  "constraints": ["4바이트 청크 이름", "CRC-32 자동 계산", "쓰기 모드에서만 사용"]
+}

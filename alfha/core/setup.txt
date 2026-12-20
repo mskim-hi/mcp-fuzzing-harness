@@ -1,0 +1,31 @@
+1. core/generate_readme.md를 읽고, architecture.txt의 아키텍처를 본딴 targets/lcms 디렉토리 구조와 퍼징 하니스 자동화에 대한 지시서 내용을 작성하여라
+
+2. cd {해당 디렉토리}
+
+- functions.csv가 없다면?
+3. 코드를 분석해서 functions.csv를 작성합시다. 제1목표는 취약점 발굴입니다.  
+
+4. functions.csv를 참고하여, 아직 퍼징되지 않은 함수 중에서 함수 중요도에 따라 순서대로 취약점을 찾을 수 있는 하니스를 작성해 봅시다
+
+5. readme.md를 읽고 fuzzers/alfha/run.sh 파일을 작성합시다.
+
+- run.sh 파일로 실행이 안된다면?
+퍼저를 빌드 및 실행한 뒤 커버리지를 확인할 수 있을 때까지 run.sh를 수정합시다.
+
+
+
+- 그 외 아카이빙
+6. readme를 읽고, 취약점을 찾기 위해 작성되지 않은 함수의 하니스를 작성하고 functions.csv 파일을 수정합시다 (수정 후에는 git add / git commit 메시지도 제안하세요. 실제 git 명령은 하지 말 것) 취약점이 있을 만한 곳을 분석하고 퍼저로 그것을 찾는 것이 목적입니다
+
+7. 여러 하니스 .c를 전부 한 번에 링크해서 “하나의 퍼저 바이너리”(alfha_standalone)로 만든 다음, 그 단일 바이너리(단일 libFuzzer 루프)를 -max_total_time=$DURATION 동안 한 번 돌리는 방식으로 alfha fuzzer 작동 방식을 수정합시다
+
+8. 지금 fuzzer를 실행하는 중복 파일들이 너무 많고 정돈되지 않습니다. alfha, baseline 모두 fuzzers/alfha, fuzzers/baseline 디렉토리 안에 build_{name}_fuzzer.sh, run_{name}_fuzzer.sh 파일으로 실행 및 llvm-cov 리포트까지 생성할 수 있게 하고, 각자 reports 디렉토리를 만들어서 그 안에 llvm-cov 산출물을 담읍시다. 그리고 필요없는 스크립트와 폴더, 로그는 삭제합시다.
+
+9. fuzzers/alfha/run.sh 파일으로 alfha 퍼저 실행 및 llvm-cov 리포트까지 생성할 수 있게 하고, fuzzers/alfha/reports/coverage_YYYYMMDD_HHMMSS/ 저장 디렉토리를 만들어서 그 안에 llvm-cov 산출물을 저장합시다.
+
+    _    _     _____ _   _    _      
+   / \  | |   |  ___| | | |  / \     
+  / _ \ | |   | |_  | |_| | / _ \    
+ / ___ \| |___|  _| |  _  |/ ___ \   
+/_/   \_\_____|_|   |_| |_/_/   \_\  
+                                     

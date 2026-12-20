@@ -1,0 +1,24 @@
+{
+  "function_name": "png_set_text",
+  "file_location": "target/png.c",
+  "category": "metadata",
+  "FC": "PNG_401",
+  "input_structure": {
+    "png_ptr": "png_struct*",
+    "info_ptr": "png_info*", 
+    "text_ptr": "png_text*",
+    "num_text": "int"
+  },
+  "validation_conditions": [
+    "png_ptr != NULL",
+    "info_ptr != NULL",
+    "text_ptr != NULL",
+    "num_text >= 0",
+    "text_ptr->key != NULL",
+    "strlen(text_ptr->key) > 0",
+    "strlen(text_ptr->key) <= 79"
+  ],
+  "error_codes": ["PNG_LONGJMP"],
+  "side_effects": ["메모리 할당", "텍스트 청크 데이터 저장"],
+  "constraints": ["키워드는 1-79자 제한", "압축 타입 유효성 검증", "언어 태그 형식 검증"]
+}

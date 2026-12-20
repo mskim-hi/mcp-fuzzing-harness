@@ -1,0 +1,83 @@
+{
+  "function_location": "json/reader.h",
+  "category": "ReaderEdgeCases",
+  "target_functions": [
+    "CharReader::parse",
+    "Reader::parse", 
+    "CharReaderBuilder::newCharReader",
+    "parseFromStream"
+  ],
+  "input_structure": {
+    "config": "uint32_t - parsing configuration flags",
+    "json_data": "remaining bytes for JSON parsing",
+    "test_mode": "config & 0xFF - selects test scenario"
+  },
+  "vulnerability_targets": [
+    "Unicode escape sequence buffer overflow",
+    "Number parsing integer overflow",
+    "Stack overflow from deep nesting", 
+    "Comment parsing buffer issues",
+    "String parsing escape sequence vulnerabilities",
+    "BOM handling edge cases",
+    "Stream parsing memory issues",
+    "Error message format string vulnerabilities"
+  ],
+  "validation_conditions": [
+    "Stack depth should be limited and checked",
+    "Unicode escape sequences properly validated",
+    "Number parsing should handle overflow",
+    "Comment parsing should bound buffer access",
+    "String parsing should validate escape sequences"
+  ],
+  "test_scenarios": [
+    "CharReader with extreme setting combinations",
+    "Legacy Reader with deprecated features",
+    "Stream parsing with various stream states",
+    "Unicode and encoding stress tests", 
+    "Number parsing edge cases",
+    "Comment parsing vulnerabilities",
+    "Stack overflow via deep nesting",
+    "String parsing with escape sequences",
+    "BOM handling scenarios",
+    "Raw fuzzer input with random settings"
+  ],
+  "unicode_tests": [
+    "BOM presence/absence",
+    "High Unicode code points",
+    "Invalid Unicode surrogate pairs",
+    "Mixed Unicode and control chars",
+    "Unicode escape sequence edge cases"
+  ],
+  "number_tests": [
+    "Maximum int64 values",
+    "Overflow-inducing numbers",
+    "Scientific notation extremes",
+    "Special float values (NaN, Infinity)",
+    "Zero variants and edge cases"
+  ],
+  "nesting_tests": [
+    "Deep array nesting", 
+    "Deep object nesting",
+    "Mixed deep nesting",
+    "Stack limit boundary testing"
+  ],
+  "error_conditions": [
+    "Parse errors from malformed JSON",
+    "Memory allocation failures",
+    "Stack overflow from deep nesting",
+    "Invalid Unicode sequences",
+    "Number overflow conditions"
+  ],
+  "side_effects": [
+    "Modifies Value object state",
+    "Allocates parsing state memory",
+    "May throw exceptions",
+    "Updates error state"
+  ],
+  "constraints": [
+    "Input size >= 8 bytes required",
+    "Nesting depth limited to prevent stack overflow",
+    "String lengths bounded by input size", 
+    "Exception handling prevents crashes"
+  ]
+}

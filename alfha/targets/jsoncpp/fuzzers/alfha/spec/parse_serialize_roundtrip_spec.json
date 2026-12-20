@@ -1,0 +1,74 @@
+{
+  "function_location": "json/reader.h + json/writer.h",
+  "category": "RoundtripIntegrity",
+  "target_functions": [
+    "CharReader::parse + StreamWriter::write",
+    "CharReader::parse + FastWriter::write",
+    "CharReader::parse + StyledWriter::write",
+    "Value comparison and copy operations"
+  ],
+  "input_structure": {
+    "config": "uint32_t - parsing and writing configuration", 
+    "json_data": "remaining bytes for initial JSON parsing"
+  },
+  "vulnerability_targets": [
+    "Data integrity issues in parse-serialize cycles",
+    "Type conversion inconsistencies",
+    "Comment preservation vulnerabilities",
+    "Iterator access pattern issues",
+    "Value comparison edge cases",
+    "Deep copy memory issues", 
+    "Serialization format inconsistencies",
+    "Floating point precision loss"
+  ],
+  "validation_conditions": [
+    "Parse-serialize-parse cycles should preserve data",
+    "Value comparisons should be transitive",
+    "Type conversions should be consistent",
+    "Deep copies should be equivalent to originals",
+    "Comment handling should not corrupt data"
+  ],
+  "roundtrip_tests": [
+    "StreamWriter roundtrip with various settings",
+    "FastWriter roundtrip compatibility",
+    "StyledWriter formatted roundtrip",
+    "Value manipulation between parse/serialize",
+    "Deep copy and comparison testing",
+    "Comment preservation testing",
+    "Iterator consistency validation"
+  ],
+  "integrity_checks": [
+    "Original vs reparsed value equality",
+    "Type conversion consistency across cycles",
+    "Comment preservation accuracy",
+    "Iterator traversal consistency",
+    "Deep copy equivalence",
+    "Serialization format stability"
+  ],
+  "manipulation_tests": [
+    "Adding members between parse/serialize",
+    "Array modifications during roundtrip",
+    "Type conversion stress testing",
+    "Payload swap operations",
+    "Member access pattern validation"
+  ],
+  "error_conditions": [
+    "Serialization/deserialization mismatch",
+    "Value comparison inconsistencies", 
+    "Iterator invalidation",
+    "Memory corruption in deep copy",
+    "Type conversion data loss"
+  ],
+  "side_effects": [
+    "Multiple Value object allocations",
+    "Temporary string buffer allocations",
+    "Iterator state modifications",
+    "Comment metadata handling"
+  ],
+  "constraints": [
+    "Input size >= 8 bytes required",
+    "Successful initial parse required for testing",
+    "Memory usage bounded to prevent OOM",
+    "Exception handling prevents crashes"
+  ]
+}

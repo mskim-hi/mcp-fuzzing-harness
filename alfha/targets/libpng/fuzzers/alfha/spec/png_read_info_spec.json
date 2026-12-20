@@ -1,0 +1,19 @@
+{
+  "function_name": "png_read_info",
+  "file_location": "target/pngread.c",
+  "category": "decoder",
+  "FC": "PNG_103",
+  "input_structure": {
+    "png_ptr": "png_struct*",
+    "info_ptr": "png_info*"
+  },
+  "validation_conditions": [
+    "png_ptr != NULL",
+    "info_ptr != NULL",
+    "png_ptr->io_ptr != NULL",
+    "png_ptr->read_data_fn != NULL"
+  ],
+  "error_codes": ["PNG_LONGJMP"],
+  "side_effects": ["메모리 할당", "청크 파싱", "내부 상태 설정", "CRC 검증"],
+  "constraints": ["PNG 시그니처 확인 후 호출", "setjmp 설정 필수", "I/O 콜백 설정 필요"]
+}

@@ -1,0 +1,22 @@
+{
+  "function_name": "png_set_PLTE",
+  "file_location": "target/png.c", 
+  "category": "core",
+  "FC": "PNG_002",
+  "input_structure": {
+    "png_ptr": "png_struct*",
+    "info_ptr": "png_info*",
+    "palette": "png_color*",
+    "num_palette": "int"
+  },
+  "validation_conditions": [
+    "png_ptr != NULL",
+    "info_ptr != NULL",
+    "palette != NULL || num_palette == 0",
+    "num_palette >= 0 && num_palette <= 256",
+    "color_type allows palette (PNG_COLOR_TYPE_PALETTE or PNG_COLOR_TYPE_RGB)"
+  ],
+  "error_codes": ["PNG_LONGJMP"],
+  "side_effects": ["팔레트 메모리 할당", "팔레트 데이터 복사", "PLTE 청크 플래그 설정"],
+  "constraints": ["최대 256개 팔레트 엔트리", "color_type 호환성 검증", "팔레트 데이터 유효성"]
+}

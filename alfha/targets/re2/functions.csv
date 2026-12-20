@@ -1,0 +1,46 @@
+file_path,function_name,line_number,vulnerability_category,risk_level,description,vulnerability_notes,fuzzing_priority,harness_status
+re2/parse.cc,Regexp::Parse,659,input_validation,HIGH,Main regular expression parser,Primary attack surface - parses untrusted regex patterns. Complex parsing logic with multiple states and recursion. Potential for parser confusion and malformed pattern handling,5,COMPLETED
+re2/parse.cc,PushRepetition,1026,regex_complexity,HIGH,Handles repetition quantifiers {n m},Critical for ReDoS attacks. Handles min/max values that could cause exponential backtracking or excessive memory allocation. Integer overflow in repetition counts,5,COMPLETED
+re2/parse.cc,ParseCharClass,1432,input_validation,HIGH,Parses character class expressions,Complex state machine for character ranges. Potential buffer overflows in range processing. Unicode handling issues,4,COMPLETED
+re2/parse.cc,ParseClassRange,1523,buffer_overflow,MEDIUM,Parses character ranges in classes,Handles character range boundaries. Potential integer overflow in range calculations and improper bounds checking,3,COMPLETED
+re2/parse.cc,ParsePerlFlags,2156,input_validation,MEDIUM,Parses Perl-style flags (?i),Flag parsing logic could be confused with malformed input. State consistency issues,2,COMPLETED
+re2/parse.cc,ParseUnicodeGroup,1891,input_validation,MEDIUM,Parses Unicode property groups,Unicode property handling with complex lookups. Potential for invalid property names causing issues,3,COMPLETED
+re2/regexp.cc,Regexp::Simplify,423,algorithmic_complexity,HIGH,Simplifies regex AST structure,Complex tree walking and manipulation. Potential for exponential complexity in nested structures. Stack overflow in deep recursion,4,COMPLETED
+re2/regexp.cc,Regexp::Factor,678,algorithmic_complexity,MEDIUM,Factors common prefixes/suffixes,Tree manipulation with potential for infinite loops or excessive memory usage in complex patterns,3,COMPLETED
+re2/regexp.cc,FactorAlternation,1245,regex_complexity,MEDIUM,Optimizes alternation expressions,Handles alternation optimization. Could be exploited with deeply nested alternations causing exponential behavior,3,COMPLETED
+re2/regexp.cc,RepetitionWalker::Walk,891,regex_complexity,HIGH,Validates repetition nesting,Critical for preventing nested quantifier attacks. Checks depth limits that could be bypassed,4,COMPLETED
+re2/compile.cc,Compiler::Compile,89,memory_management,HIGH,Compiles regex to instruction sequence,Main compilation entry point. Complex state management and memory allocation patterns. Potential for memory exhaustion,4,COMPLETED
+re2/compile.cc,Compiler::AllocInst,345,memory_management,MEDIUM,Allocates instruction objects,Memory allocation without proper bounds checking. Potential integer overflow in allocation sizes,3,COMPLETED
+re2/compile.cc,Compiler::EmitList,567,buffer_overflow,MEDIUM,Emits instruction lists,Array access patterns that could lead to buffer overflows. Index validation issues,3,COMPLETED
+re2/compile.cc,AddRuneRangeUTF8,1456,buffer_overflow,MEDIUM,Adds UTF-8 rune ranges,Complex UTF-8 encoding logic. Potential buffer overflows in byte sequence generation,4,COMPLETED
+re2/dfa.cc,DFA::SearchDFA,234,memory_management,HIGH,Main DFA search execution,Core search algorithm with heavy memory allocation. State cache management could be exploited for memory exhaustion,5,COMPLETED
+re2/dfa.cc,DFA::RunStateOnByteUnlocked,567,memory_management,HIGH,Executes DFA state transitions,Core DFA execution with complex state management. Memory allocation patterns could be exploited,4,COMPLETED
+re2/dfa.cc,DFA::StateSaver::Save,445,memory_management,MEDIUM,Saves DFA state information,State serialization logic. Potential buffer overflows in state data handling,3,COMPLETED
+re2/dfa.cc,DFA::BuildAllStates,789,memory_management,MEDIUM,Builds complete DFA state set,Bulk state construction. Memory exhaustion through excessive state generation,3,COMPLETED
+re2/nfa.cc,NFA::Search,123,memory_management,HIGH,NFA-based pattern matching,Allocates thread arrays and capture groups. Potential for memory exhaustion with complex patterns,4,COMPLETED
+re2/nfa.cc,NFA::Step,345,algorithmic_complexity,MEDIUM,Single NFA execution step,Core NFA step logic. Potential for infinite loops or excessive computation in malformed states,3,COMPLETED
+re2/nfa.cc,AddToThreadq,567,memory_management,MEDIUM,Adds threads to execution queue,Thread queue management. Potential memory issues with thread proliferation,3,COMPLETED
+re2/bitstate.cc,BitState::Search,89,memory_management,MEDIUM,Bitmap-based NFA search,Allocates bitmaps for state tracking. Potential integer overflow in bitmap size calculations,3
+re2/bitstate.cc,BitState::ShouldVisit,234,buffer_overflow,LOW,Checks if state should be visited,Bitmap access patterns. Potential out-of-bounds access with large state numbers,2,COMPLETED
+re2/onepass.cc,Onepass::BuildOnePass,156,algorithmic_complexity,MEDIUM,Builds one-pass NFA optimization,Complex optimization algorithm. Potential for exponential behavior in certain pattern types,3
+re2/prog.cc,Prog::SearchBitState,123,memory_management,MEDIUM,Runs bitmap-based search,Search coordination with memory management. Potential for memory leaks in error paths,2,COMPLETED
+re2/prog.cc,Prog::SearchNFA,234,memory_management,MEDIUM,Runs NFA-based search,NFA search coordination. Memory management across multiple execution paths,2,COMPLETED
+re2/prog.cc,Prog::SearchDFA,345,memory_management,HIGH,Runs DFA-based search,DFA search coordination. Core entry point for DFA attacks,4,COMPLETED
+re2/re2.cc,RE2::FullMatch,411,input_validation,HIGH,Full string matching,Primary entry point for user input. Handles untrusted text and patterns,4,COMPLETED
+re2/re2.cc,RE2::PartialMatch,427,input_validation,HIGH,Partial string matching,Primary entry point for user input. Pattern and text validation,4,COMPLETED
+re2/re2.cc,RE2::Replace,480,buffer_overflow,MEDIUM,String replacement operations,String manipulation with potential buffer overflows. Replacement string processing,3
+re2/re2.cc,RE2::GlobalReplace,497,buffer_overflow,MEDIUM,Global string replacement,Multiple replacements with potential for buffer issues. Loop bounds and memory management,3,COMPLETED
+re2/re2.cc,RE2::Extract,509,buffer_overflow,MEDIUM,Extracts matched substrings,Substring extraction with bounds checking issues. Buffer size calculations,3,COMPLETED
+re2/re2.cc,RE2::Match,585,input_validation,HIGH,Generic matching interface,Core matching function. Handles anchoring and submatches,4,COMPLETED
+re2/re2.cc,RE2::DoMatch,775,algorithmic_complexity,HIGH,Internal matching implementation,Complex matching logic with multiple execution paths. Core attack surface,4,COMPLETED
+re2/re2.cc,RE2::Rewrite,612,buffer_overflow,MEDIUM,Performs replacement rewrites,String rewriting with substitution logic. Buffer handling in replacement operations,3,COMPLETED
+re2/set.cc,Set::Add,89,input_validation,MEDIUM,Adds pattern to regex set,Set management with pattern validation. Potential issues in pattern compilation,2,COMPLETED
+re2/set.cc,Set::Match,123,algorithmic_complexity,MEDIUM,Matches against pattern set,Set matching algorithm. Potential complexity issues with large sets,3,COMPLETED
+re2/simplify.cc,Simplify::Walker,156,algorithmic_complexity,MEDIUM,AST simplification walker,Tree walking with potential stack overflow in deep structures,3,COMPLETED
+re2/tostring.cc,Regexp::ToString,67,buffer_overflow,LOW,Converts regex to string,String conversion with potential buffer issues in complex patterns,1
+re2/unicode_casefold.cc,CaseFold,234,algorithmic_complexity,LOW,Unicode case folding,Unicode processing complexity. Potential issues with malformed Unicode,2,COMPLETED
+re2/unicode_groups.cc,LookupGroup,123,input_validation,LOW,Unicode group lookup,Property name validation. Potential issues with invalid property names,2,COMPLETED
+re2/filtered_re2.cc,FilteredRE2::Add,89,input_validation,MEDIUM,Adds pattern to filtered set,Pattern validation and compilation. Multiple pattern handling,2,COMPLETED
+re2/filtered_re2.cc,FilteredRE2::SlowFirstMatch,234,algorithmic_complexity,MEDIUM,Fallback matching algorithm,Slow path matching with potential complexity issues,3,COMPLETED
+re2/prefilter.cc,Prefilter::FromRegexp,123,algorithmic_complexity,MEDIUM,Creates prefilter from regex,Pattern analysis for prefiltering optimization,2,COMPLETED
+re2/prefilter_tree.cc,PrefilterTree::Compile,156,memory_management,MEDIUM,Compiles prefilter tree,Tree construction with memory allocation patterns,2,COMPLETED

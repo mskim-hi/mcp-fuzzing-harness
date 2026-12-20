@@ -1,0 +1,22 @@
+{
+  "function_name": "png_get_text",
+  "file_location": "target/png.c",
+  "category": "metadata",
+  "FC": "PNG_403",
+  "input_structure": {
+    "png_ptr": "png_const_struct*",
+    "info_ptr": "png_info*",
+    "text_ptr": "png_textp*",
+    "num_text": "int*"
+  },
+  "validation_conditions": [
+    "png_ptr != NULL",
+    "info_ptr != NULL",
+    "text_ptr != NULL",
+    "num_text != NULL",
+    "text chunks are present"
+  ],
+  "error_codes": ["return count"],
+  "side_effects": ["포인터 반환", "텍스트 개수 설정"],
+  "constraints": ["텍스트 길이 검증", "압축 타입 확인", "키워드 유효성"]
+}

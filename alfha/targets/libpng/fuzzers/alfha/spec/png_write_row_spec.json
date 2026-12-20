@@ -1,0 +1,20 @@
+{
+  "function_name": "png_write_row",
+  "file_location": "target/pngwrite.c",
+  "category": "encoder",
+  "FC": "PNG_205",
+  "input_structure": {
+    "png_ptr": "png_struct*",
+    "row": "png_const_bytep"
+  },
+  "validation_conditions": [
+    "png_ptr != NULL",
+    "row != NULL",
+    "png_ptr->row_number < png_ptr->num_rows",
+    "png_ptr->mode == PNG_HAVE_IHDR",
+    "proper row data size"
+  ],
+  "error_codes": ["PNG_LONGJMP"],
+  "side_effects": ["단일 행 인코딩", "필터 적용", "압축", "행 번호 증가"],
+  "constraints": ["순차적 호출 필요", "적절한 버퍼 크기", "행 번호 범위"]
+}

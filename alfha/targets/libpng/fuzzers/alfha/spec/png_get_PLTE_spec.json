@@ -1,0 +1,22 @@
+{
+  "function_name": "png_get_PLTE",
+  "file_location": "target/png.c",
+  "category": "core",
+  "FC": "PNG_107",
+  "input_structure": {
+    "png_ptr": "png_const_struct*",
+    "info_ptr": "png_info*",
+    "palette": "png_colorp*",
+    "num_palette": "int*"
+  },
+  "validation_conditions": [
+    "png_ptr != NULL",
+    "info_ptr != NULL",
+    "palette != NULL",
+    "num_palette != NULL",
+    "PLTE chunk is present"
+  ],
+  "error_codes": ["PNG_UINT_32 return value"],
+  "side_effects": ["포인터 반환", "팔레트 크기 설정"],
+  "constraints": ["팔레트 이미지에서만 유효", "PLTE 청크 존재 확인"]
+}

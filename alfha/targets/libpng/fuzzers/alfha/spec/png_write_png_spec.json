@@ -1,0 +1,22 @@
+{
+  "function_name": "png_write_png",
+  "file_location": "target/pngwrite.c",
+  "category": "encoder",
+  "FC": "PNG_204",
+  "input_structure": {
+    "png_ptr": "png_struct*",
+    "info_ptr": "png_info*",
+    "transforms": "int",
+    "params": "png_voidp"
+  },
+  "validation_conditions": [
+    "png_ptr != NULL",
+    "info_ptr != NULL",
+    "png_ptr->io_ptr != NULL",
+    "valid transform flags combination",
+    "IHDR data is set"
+  ],
+  "error_codes": ["PNG_LONGJMP"],
+  "side_effects": ["완전한 PNG 인코딩", "변환 적용", "메모리 할당", "파일 쓰기"],
+  "constraints": ["I/O 설정 필요", "변환 플래그 조합 검증", "메모리 집약적"]
+}

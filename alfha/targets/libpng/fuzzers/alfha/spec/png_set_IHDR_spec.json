@@ -1,0 +1,29 @@
+{
+  "function_name": "png_set_IHDR",
+  "file_location": "target/png.c",
+  "category": "core",
+  "FC": "PNG_001",
+  "input_structure": {
+    "png_ptr": "png_struct*",
+    "info_ptr": "png_info*",
+    "width": "png_uint_32",
+    "height": "png_uint_32",
+    "bit_depth": "int",
+    "color_type": "int",
+    "interlace_type": "int",
+    "compression_type": "int",
+    "filter_type": "int"
+  },
+  "validation_conditions": [
+    "png_ptr != NULL",
+    "info_ptr != NULL",
+    "width > 0 && width <= PNG_UINT_31_MAX",
+    "height > 0 && height <= PNG_UINT_31_MAX",
+    "bit_depth in [1,2,4,8,16]",
+    "color_type in [0,2,3,4,6]",
+    "valid bit_depth for color_type combination"
+  ],
+  "error_codes": ["PNG_LONGJMP"],
+  "side_effects": ["IHDR 청크 데이터 설정", "이미지 파라미터 유효성 검증"],
+  "constraints": ["color_type별 허용 bit_depth 제한", "최대 이미지 크기 제한", "압축/필터 타입 검증"]
+}

@@ -1,0 +1,43 @@
+function_name,category,priority,complexity,return_type,file_location,description,fuzzed
+png_read_image,decoder,Critical,High,void,target/pngread.c,Read complete PNG image data into row pointers,true
+png_read_info,decoder,Critical,High,void,target/pngread.c,Read PNG header and chunk information,true
+png_process_data,decoder,Critical,High,void,target/pngpread.c,Process PNG data incrementally in progressive mode,true
+png_set_IHDR,core,Critical,Medium,void,target/png.c,Set PNG image header chunk data,true
+png_write_image,encoder,Critical,High,void,target/pngwrite.c,Write complete PNG image data,true
+png_write_info,encoder,Critical,High,void,target/pngwrite.c,Write PNG header and chunk information,true
+png_read_png,decoder,High,High,void,target/pngread.c,Complete PNG read operation with transforms,true
+png_write_png,encoder,High,High,void,target/pngwrite.c,Complete PNG write operation with transforms,true
+png_read_row,decoder,High,Medium,void,target/pngread.c,Read single row of PNG image data,true
+png_write_row,encoder,High,Medium,void,target/pngwrite.c,Write single row of PNG image data,true
+png_set_text,metadata,High,Medium,void,target/png.c,Set text chunk information (tEXt/zTXt/iTXt),true
+png_get_IHDR,core,High,Low,png_uint_32,target/png.c,Get PNG image header information,false
+png_set_PLTE,core,High,Medium,void,target/png.c,Set PNG palette chunk data,true
+png_get_PLTE,core,High,Medium,png_uint_32,target/png.c,Get PNG palette chunk data,true
+png_set_tRNS,core,High,Medium,void,target/png.c,Set transparency chunk data,true
+png_get_tRNS,core,High,Medium,png_uint_32,target/png.c,Get transparency chunk data,false
+png_image_begin_read_from_memory,simplified,High,High,int,target/png.c,Begin reading PNG from memory buffer using simplified API,true
+png_image_finish_read,simplified,High,High,int,target/png.c,Finish reading PNG using simplified API,true
+png_image_write_to_memory,simplified,High,High,int,target/png.c,Write PNG to memory buffer using simplified API,true
+png_set_expand,transform,Medium,Low,void,target/pngtrans.c,Expand palette/grayscale images,false
+png_set_strip_16,transform,Medium,Low,void,target/pngtrans.c,Strip 16-bit depth to 8-bit,false
+png_set_gray_to_rgb,transform,Medium,Low,void,target/pngtrans.c,Convert grayscale to RGB,false
+png_set_bgr,transform,Medium,Low,void,target/pngtrans.c,Swap RGB to BGR byte order,false
+png_set_quantize,transform,Medium,Medium,void,target/pngtrans.c,Quantize colors for reduced palette,false
+png_get_text,metadata,Medium,Medium,int,target/png.c,Get text chunk information,true
+png_set_unknown_chunks,metadata,Medium,High,void,target/png.c,Set unknown chunk data,true
+png_get_unknown_chunks,metadata,Medium,High,int,target/png.c,Get unknown chunk data,false
+png_handle_as_unknown,metadata,Medium,Medium,int,target/png.c,Configure handling of unknown chunks,false
+png_set_keep_unknown_chunks,metadata,Medium,Medium,void,target/png.c,Configure keeping of unknown chunks,false
+png_write_chunk,chunk,Medium,High,void,target/pngwutil.c,Write arbitrary PNG chunk,true
+png_write_chunk_data,chunk,Medium,Medium,void,target/pngwutil.c,Write PNG chunk data,false
+png_write_chunk_start,chunk,Medium,Medium,void,target/pngwutil.c,Start writing PNG chunk,false
+png_write_chunk_end,chunk,Medium,Low,void,target/pngwutil.c,End writing PNG chunk,false
+png_set_compression_level,config,Low,Low,void,target/png.c,Set compression level,false
+png_set_compression_strategy,config,Low,Low,void,target/png.c,Set compression strategy,false
+png_set_filter,config,Low,Low,void,target/png.c,Set PNG filtering method,false
+png_set_flush,io,Low,Low,void,target/png.c,Set output flushing behavior,false
+png_get_channels,info,Low,Low,png_byte,target/png.c,Get number of color channels,false
+png_get_bit_depth,info,Low,Low,png_byte,target/png.c,Get bit depth per channel,false
+png_get_color_type,info,Low,Low,png_byte,target/png.c,Get color type,false
+png_get_image_width,info,Low,Low,png_uint_32,target/png.c,Get image width,false
+png_get_image_height,info,Low,Low,png_uint_32,target/png.c,Get image height,false

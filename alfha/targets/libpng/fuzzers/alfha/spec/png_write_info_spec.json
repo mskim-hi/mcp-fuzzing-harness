@@ -1,0 +1,20 @@
+{
+  "function_name": "png_write_info",
+  "file_location": "target/pngwrite.c",
+  "category": "encoder", 
+  "FC": "PNG_202",
+  "input_structure": {
+    "png_ptr": "png_struct*",
+    "info_ptr": "png_info*"
+  },
+  "validation_conditions": [
+    "png_ptr != NULL",
+    "info_ptr != NULL",
+    "png_ptr->write_data_fn != NULL",
+    "IHDR chunk data is set",
+    "png_ptr->mode == PNG_HAVE_IHDR"
+  ],
+  "error_codes": ["PNG_LONGJMP"],
+  "side_effects": ["PNG 헤더 쓰기", "필수/보조 청크 쓰기", "파일 시그니처 쓰기", "CRC 계산"],
+  "constraints": ["IHDR 먼저 쓰기", "청크 순서 준수", "쓰기 콜백 필수"]
+}

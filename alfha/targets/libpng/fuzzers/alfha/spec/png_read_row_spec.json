@@ -1,0 +1,20 @@
+{
+  "function_name": "png_read_row",
+  "file_location": "target/pngread.c",
+  "category": "decoder",
+  "FC": "PNG_106",
+  "input_structure": {
+    "png_ptr": "png_struct*",
+    "row": "png_bytep",
+    "dsp_row": "png_bytep"
+  },
+  "validation_conditions": [
+    "png_ptr != NULL",
+    "row != NULL || dsp_row != NULL",
+    "png_ptr->row_number < png_ptr->num_rows",
+    "png_ptr->mode == PNG_HAVE_IHDR"
+  ],
+  "error_codes": ["PNG_LONGJMP"],
+  "side_effects": ["단일 행 디코딩", "필터 해제", "변환 적용", "행 번호 증가"],
+  "constraints": ["순차적 호출 필요", "적절한 버퍼 크기", "행 번호 범위"]
+}

@@ -1,0 +1,22 @@
+{
+  "function_name": "png_process_data",
+  "file_location": "target/pngpread.c",
+  "category": "decoder",
+  "FC": "PNG_101",
+  "input_structure": {
+    "png_ptr": "png_struct*",
+    "info_ptr": "png_info*",
+    "buffer": "png_bytep",
+    "buffer_size": "png_size_t"
+  },
+  "validation_conditions": [
+    "png_ptr != NULL",
+    "info_ptr != NULL",
+    "buffer != NULL",
+    "buffer_size > 0",
+    "png_ptr->process_mode == PNG_READ_SIG_MODE || png_ptr->process_mode == PNG_READ_CHUNK_MODE"
+  ],
+  "error_codes": ["PNG_LONGJMP"],
+  "side_effects": ["메모리 할당", "내부 상태 변경", "콜백 함수 호출"],
+  "constraints": ["progressive reading 모드에서만 사용", "setjmp 설정 필수", "progressive 콜백 설정 필요"]
+}

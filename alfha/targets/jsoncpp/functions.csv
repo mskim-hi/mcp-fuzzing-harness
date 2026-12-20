@@ -1,0 +1,46 @@
+function_name,file_location,category,priority,params_count,has_value_state,has_string_io,return_type,vulnerability_potential,fuzzed
+Reader::parse,json/reader.h:77,Parser,Critical,3,true,true,bool,JSON parsing vulnerabilities - buffer overflow potential,true
+CharReader::parse,json/reader.h:270,Parser,Critical,4,true,true,bool,Advanced JSON parsing - memory corruption potential,true
+CharReaderBuilder::newCharReader,json/reader.h:365,Parser,Critical,0,false,false,CharReader*,Factory method - memory allocation issues,true
+Value::operator[],json/value.h:463,ValueAccess,Critical,1,true,false,Value&,Array bounds checking - integer overflow,true
+Value::operator[],json/value.h:502,ValueAccess,Critical,1,true,true,Value&,Object key access - string handling vulnerabilities,true
+Value::asString,json/value.h:393,TypeConversion,High,0,true,true,String,Type conversion - potential buffer overflow,true
+Value::asInt,json/value.h:404,TypeConversion,High,0,true,false,Int,Integer conversion - overflow/underflow,true
+Value::asInt64,json/value.h:407,TypeConversion,High,0,true,false,Int64,64-bit integer conversion - overflow,true
+Value::asDouble,json/value.h:413,TypeConversion,High,0,true,false,double,Float conversion - precision loss/NaN,true
+StreamWriter::write,json/writer.h:55,Writer,Critical,2,true,true,int,JSON serialization - buffer overflow in output,true
+StreamWriterBuilder::newStreamWriter,json/writer.h:130,Writer,Critical,0,false,false,StreamWriter*,Factory method - memory allocation,true
+FastWriter::write,json/writer.h:188,Writer,High,1,true,true,String,Legacy writer - potential buffer issues,true
+StyledWriter::write,json/writer.h:240,Writer,High,1,true,true,String,Formatted writer - complex output logic,true
+Value::append,json/value.h:483,ArrayManip,High,1,true,false,Value&,Array growth - memory reallocation issues,true
+Value::insert,json/value.h:487,ArrayManip,High,2,true,false,bool,Array insertion - bounds checking,true
+Value::resize,json/value.h:455,ArrayManip,High,1,true,false,void,Array resize - memory management,true
+Value::removeMember,json/value.h:587,ObjectManip,Medium,1,true,true,void,Object modification - key validation,true
+Value::removeIndex,json/value.h:614,ArrayManip,Medium,2,true,false,bool,Array element removal - index validation,true
+parseFromStream,json/reader.h:400,Parser,High,4,true,true,bool,Stream parsing - potential DoS via large inputs,true
+Value::getString,json/value.h:397,TypeConversion,Medium,2,true,true,bool,String extraction - buffer handling,true
+Value::get,json/value.h:477,ValueAccess,Medium,2,true,false,Value,Safe value access - default handling,true
+Value::get,json/value.h:534,ValueAccess,Medium,2,true,true,Value,Safe object access - key validation,true
+Value::isMember,json/value.h:623,ObjectQuery,Medium,1,true,true,bool,Object membership test - key validation,true
+Value::find,json/value.h:548,ObjectQuery,Medium,2,true,true,Value*,Object search - efficient key lookup,true
+Value::getMemberNames,json/value.h:636,ObjectQuery,Medium,0,true,false,Members,Member enumeration - potential DoS,true
+Reader::getFormattedErrorMessages,json/reader.h:121,ErrorHandling,Low,0,false,true,String,Error message formatting - info leak,true
+Reader::pushError,json/reader.h:139,ErrorHandling,Low,2,false,true,bool,Error handling - message injection,true
+Value::size,json/value.h:436,Query,Low,0,true,false,ArrayIndex,Size query - basic operation,true
+Value::empty,json/value.h:440,Query,Low,0,true,false,bool,Empty check - basic operation,true
+Value::clear,json/value.h:448,Manipulation,Low,0,true,false,void,Clear content - memory cleanup,true
+Value::type,json/value.h:377,Query,Low,0,true,false,ValueType,Type query - basic operation,true
+Value::isNull,json/value.h:416,TypeQuery,Low,0,true,false,bool,Null check - basic operation,true
+Value::isArray,json/value.h:426,TypeQuery,Low,0,true,false,bool,Array check - basic operation,true
+Value::isObject,json/value.h:427,TypeQuery,Low,0,true,false,bool,Object check - basic operation,true
+Value::isString,json/value.h:425,TypeQuery,Low,0,true,false,bool,String check - basic operation,true
+Value::isInt,json/value.h:418,TypeQuery,Low,0,true,false,bool,Integer check - basic operation,true
+Value::isDouble,json/value.h:423,TypeQuery,Low,0,true,false,bool,Double check - basic operation,true
+Value::asBool,json/value.h:414,TypeConversion,Low,0,true,false,bool,Boolean conversion - simple operation,true
+Value::asCString,json/value.h:388,TypeConversion,Medium,0,true,true,char*,C string access - null termination issues,true
+Value::compare,json/value.h:386,Comparison,Low,1,true,false,int,Value comparison - basic operation,true
+Value::swapPayload,json/value.h:370,Manipulation,Low,1,true,false,void,Payload swap - internal operation,true
+Value::copy,json/value.h:373,Manipulation,Low,1,true,false,void,Deep copy - memory allocation,true
+valueToString,json/writer.h:344,Conversion,Medium,1,false,true,String,Value to string conversion - formatting issues,true
+valueToQuotedString,json/writer.h:353,Conversion,Medium,1,false,true,String,String quoting - escape sequence handling,true
+StyledStreamWriter::write,json/writer.h:313,Writer,Medium,2,true,true,void,Stream-based writer - output buffer handling,true

@@ -1,0 +1,75 @@
+{
+  "function_location": "json/reader.h",
+  "category": "ErrorHandling",
+  "target_functions": [
+    "Reader::getFormattedErrorMessages",
+    "Reader::pushError",
+    "Reader::getStructuredErrors",
+    "Reader::good"
+  ],
+  "input_structure": {
+    "config": "uint32_t - test mode and configuration",
+    "json_data": "remaining bytes for JSON content and error messages"
+  },
+  "vulnerability_targets": [
+    "Information leakage through error messages",
+    "Format string vulnerabilities in error formatting",
+    "Message injection via error content",
+    "Memory exhaustion through error accumulation",
+    "Unicode encoding issues in error messages",
+    "Control character handling in error output",
+    "Buffer overflow in error message formatting",
+    "State corruption through error manipulation"
+  ],
+  "validation_conditions": [
+    "Error messages should not leak sensitive information",
+    "Format specifiers should be properly escaped",
+    "Unicode sequences should be validated",
+    "Error accumulation should be memory-bounded",
+    "Control characters should be properly handled"
+  ],
+  "test_scenarios": [
+    "Reader error message formatting with malformed JSON",
+    "pushError with potentially malicious messages", 
+    "Error messages with control characters and format specifiers",
+    "Error accumulation and memory usage testing",
+    "Unicode and encoding edge cases in error messages",
+    "Complex Value objects as error context",
+    "Deprecated getFormatedErrorMessages compatibility",
+    "Error state persistence and reset behavior"
+  ],
+  "error_injection_vectors": [
+    "Format string specifiers (%s, %p, %x, %n)",
+    "Control characters (null, newline, tab)",
+    "Unicode edge cases (overlong encoding, surrogates)",
+    "Very long error messages",
+    "Binary data in error messages",
+    "Nested error contexts"
+  ],
+  "information_leak_tests": [
+    "Memory addresses in error output",
+    "Internal state information exposure", 
+    "Stack traces or debug information",
+    "File paths or system information",
+    "Uninitialized memory content"
+  ],
+  "error_conditions": [
+    "Memory allocation failures during error handling",
+    "Format string exploitation attempts",
+    "Unicode encoding/decoding errors",
+    "Buffer overflow in message construction",
+    "State corruption during error processing"
+  ],
+  "side_effects": [
+    "Modifies Reader internal error state",
+    "Allocates memory for error storage",
+    "May trigger string formatting operations",
+    "Updates error counters and flags"
+  ],
+  "constraints": [
+    "Input size >= 4 bytes required",
+    "Error message length limited to prevent OOM",
+    "Error count limited to prevent memory exhaustion",
+    "Exception handling prevents crashes"
+  ]
+}

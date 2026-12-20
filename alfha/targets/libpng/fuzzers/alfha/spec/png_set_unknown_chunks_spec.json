@@ -1,0 +1,23 @@
+{
+  "function_name": "png_set_unknown_chunks", 
+  "file_location": "target/png.c",
+  "category": "metadata",
+  "FC": "PNG_402",
+  "input_structure": {
+    "png_ptr": "png_struct*",
+    "info_ptr": "png_info*",
+    "unknowns": "png_unknown_chunk*",
+    "num_unknowns": "int"
+  },
+  "validation_conditions": [
+    "png_ptr != NULL",
+    "info_ptr != NULL", 
+    "unknowns != NULL || num_unknowns == 0",
+    "num_unknowns >= 0",
+    "unknowns[i].name[4] == 0 for all i",
+    "unknowns[i].data != NULL || unknowns[i].size == 0"
+  ],
+  "error_codes": ["PNG_LONGJMP"],
+  "side_effects": ["메모리 할당", "알려지지 않은 청크 데이터 저장", "청크 위치 설정"],
+  "constraints": ["4바이트 청크 이름", "청크 크기 제한", "메모리 사용량 제한"]
+}

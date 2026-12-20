@@ -1,0 +1,20 @@
+{
+  "function_name": "png_write_image",
+  "file_location": "target/pngwrite.c",
+  "category": "encoder",
+  "FC": "PNG_203",
+  "input_structure": {
+    "png_ptr": "png_struct*",
+    "image": "png_bytepp"
+  },
+  "validation_conditions": [
+    "png_ptr != NULL",
+    "image != NULL",
+    "png_ptr->row_info.rowbytes > 0",
+    "png_get_image_height(png_ptr, info_ptr) > 0",
+    "png_ptr->mode == PNG_HAVE_IHDR"
+  ],
+  "error_codes": ["PNG_LONGJMP"],
+  "side_effects": ["이미지 데이터 압축", "필터링", "청크 생성", "파일 쓰기"],
+  "constraints": ["IHDR 설정 후 호출", "행 포인터 배열 유효성", "메모리 집약적 처리"]
+}

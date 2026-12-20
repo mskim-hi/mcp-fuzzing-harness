@@ -1,0 +1,81 @@
+{
+  "function": {
+    "name": "mxmlLoadString",
+    "location": "mxml-file.c:950",
+    "category": "Parser"
+  },
+  "inputs": [
+    {
+      "name": "node",
+      "type": "mxml_node_t*",
+      "constraints": "Can be NULL for new document root",
+      "fuzzing_strategy": "Test with NULL and various valid node pointers"
+    },
+    {
+      "name": "s", 
+      "type": "const char*",
+      "constraints": "XML string input, null-terminated",
+      "fuzzing_strategy": "Primary fuzzing target - malformed XML, large strings, special characters"
+    },
+    {
+      "name": "load_cb",
+      "type": "mxml_load_cb_t",
+      "constraints": "Callback function pointer, can be NULL",
+      "fuzzing_strategy": "Use NULL or standard callback for most tests"
+    }
+  ],
+  "validation": {
+    "pre_conditions": [
+      "s != NULL (string parameter required)",
+      "if node != NULL, node must be valid mxml_node_t*"
+    ],
+    "post_conditions": [
+      "Returns valid mxml_node_t* on success",
+      "Returns NULL on parse error or memory failure",
+      "Allocated memory must be freed with mxmlDelete()"
+    ],
+    "error_codes": [
+      "NULL - parse error, memory allocation failure, invalid input"
+    ]
+  },
+  "side_effects": {
+    "memory_allocation": true,
+    "file_operations": false,
+    "global_state_change": false
+  },
+  "constraints": {
+    "max_input_size": 1048576,
+    "resource_limits": {
+      "max_nodes": 10000,
+      "max_depth": 1000,
+      "max_attribute_length": 65536
+    }
+  },
+  "vulnerability_targets": [
+    "Buffer overflow in XML parser",
+    "Stack overflow from deeply nested XML",
+    "Memory exhaustion from large documents",
+    "Integer overflow in size calculations",
+    "Use-after-free in error handling paths"
+  ],
+  "test_cases": {
+    "valid_xml": [
+      "<?xml version='1.0'?><root></root>",
+      "<?xml version='1.0'?><root><child>text</child></root>",
+      "<?xml version='1.0'?><root attr='value'>content</root>"
+    ],
+    "malformed_xml": [
+      "<?xml version='1.0'?><root><unclosed>",
+      "<?xml version='1.0'?><root></wrong>",
+      "<?xml version='1.0'?><root attr='unclosed>",
+      "<root>no declaration</root>"
+    ],
+    "edge_cases": [
+      "",
+      "A",
+      "<?xml version='1.0'?>",
+      "<!-- comment only -->"
+    ]
+  },
+  "fc": "MXML_PARSE_LoadString_01"
+}
